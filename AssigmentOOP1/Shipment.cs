@@ -35,5 +35,41 @@ namespace AssigmentOOP1
         public DeliveryAddress Destination { get; set; }
         public decimal EstimatedCost { get { return DeliveryFee + ((decimal)Weight * 5); } }
 
+        public Shipment(string trackingCode)
+        {
+            this.trackingCode = trackingCode;
+            Description = "Unknown";
+            Weight = 1;
+            DeliveryFee = 50;
+            Destination = new DeliveryAddress("Cairo", "Unknown", 0);
+        }
+
+        public Shipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination)
+        {
+            this.trackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+            Destination = destination;
+        }
+        public bool UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+                return true;
+            }
+            return false;
+        }
+        public void PrintShipment()
+        {
+            Console.WriteLine($"TrackingCode: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}"); 
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"DeliveryFee: {DeliveryFee}");
+            Console.WriteLine($"Address: {Destination.GetFullAddress()}");
+            Console.WriteLine($"cost: {EstimatedCost}");
+        }
+
     }
 }
