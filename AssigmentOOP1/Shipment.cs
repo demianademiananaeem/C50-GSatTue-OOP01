@@ -10,9 +10,13 @@ namespace AssigmentOOP1
         //public double Weight;
         //public decimal DeliveryFee;
 
+        private string trackingCode;
         private string description;
         private double weight;
         private decimal deliveryFee;
+        private DeliveryAddress destination;
+
+        public string TrackingCode { get { return trackingCode; } }
         public string Description
         {
             get { return description; }
@@ -28,6 +32,8 @@ namespace AssigmentOOP1
             get { return deliveryFee; }
             set { if (value >= 0) deliveryFee = value; }
         }
+        public DeliveryAddress Destination { get; set; }
+        public decimal EstimatedCost { get { return DeliveryFee + ((decimal)Weight * 5); } }
 
     }
 }

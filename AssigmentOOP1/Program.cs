@@ -41,11 +41,11 @@
             #endregion
 
             #region Part 02 Q1
-            DeliveryAddress d1 = new DeliveryAddress("Cairo", "nasser", 9);
-            DeliveryAddress d2 = d1;
-            d2.City = "Alex";
-            Console.WriteLine(d1.GetFullAddress());
-            Console.WriteLine(d2.GetFullAddress());
+            //DeliveryAddress d1 = new DeliveryAddress("Cairo", "nasser", 9);
+            //DeliveryAddress d2 = d1;
+            //d2.City = "Alex";
+            //Console.WriteLine(d1.GetFullAddress());
+            //Console.WriteLine(d2.GetFullAddress());
             #endregion
         }
     }
