@@ -24,5 +24,17 @@ namespace AssigmentOOP1
             }
             return false;
         }
+        public bool SearchTrackingCode(string code)
+        {
+
+            for (int i = 0; i < shipments.Length; i++)
+            {
+                if (shipments[i].TrackingCode == code)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
     }
 }
